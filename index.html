@@ -1202,11 +1202,11 @@ async function runBackup(fromClick){
       const fh = await BK.handle.getFileHandle(name, {create:true});
       const w = await fh.createWritable(); await w.write(json); await w.close();
     }
-    /* الاحتفاظ بآخر 30 نسخة يومية فقط */
+    /* الاحتفاظ بآخر 3 نسخ يومية فقط */
     try{
       const old = [];
       for await (const [n, hd] of BK.handle.entries()) if(hd.kind==='file' && /^بوابة-الأنظمة-نسخة-احتياطية-\d{4}-\d{2}-\d{2}\.json$/.test(n)) old.push(n);
-      old.sort().reverse().slice(30).forEach(n=> BK.handle.removeEntry(n).catch(()=>{}));
+      old.sort().reverse().slice(3).forEach(n=> BK.handle.removeEntry(n).catch(()=>{}));
     }catch(e){}
     BK.last = Date.now(); await bkSet('last', BK.last);
     bkRender(false);

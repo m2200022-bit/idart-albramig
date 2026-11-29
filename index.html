@@ -7,14 +7,22 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@500;700;800&family=Readex+Pro:wght@400;500;600;700&display=swap">
 <style>
+/* الخط المعتمد: Sakkal Majalla للحروف العربية فقط — الأرقام (0-9 و٠-٩) تبقى بخطها السابق.
+   الخط من خطوط ويندوز، فيُقرأ من جهاز المستخدم؛ وفي الأجهزة التي لا تملكه تظهر الحروف بالخط السابق. */
+@font-face{font-family:'SakkalAr';font-weight:100 500;font-style:normal;size-adjust:125%;
+  src:local('Sakkal Majalla'),local('SakkalMajalla');
+  unicode-range:U+0600-065F,U+066A-06EF,U+06FA-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'SakkalAr';font-weight:600 900;font-style:normal;size-adjust:125%;
+  src:local('Sakkal Majalla Bold'),local('SakkalMajalla-Bold'),local('Sakkal Majalla');
+  unicode-range:U+0600-065F,U+066A-06EF,U+06FA-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
 /* هوية واحدة: الشريط العنّابي الرسمي مع جدول تشغيل قابل للفرز */
 :root{
   --bg:#f3f4f2; --fg:#1c1f1d; --muted:#6b716c; --line:#dde0dc; --surface:#ffffff;
   --ui-accent:#8a1538; --ui-on:#ffffff;
-  --f-ui:'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;
-  --f-kufi:'Noto Kufi Arabic','IBM Plex Sans Arabic',Tahoma,sans-serif;
-  --f-readex:'Readex Pro','IBM Plex Sans Arabic',Tahoma,sans-serif;
-  --f-naskh:'Amiri','Times New Roman',serif;
+  --f-ui:'SakkalAr','IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;
+  --f-kufi:'SakkalAr','Noto Kufi Arabic','IBM Plex Sans Arabic',Tahoma,sans-serif;
+  --f-readex:'SakkalAr','Readex Pro','IBM Plex Sans Arabic',Tahoma,sans-serif;
+  --f-naskh:'SakkalAr','Amiri','Times New Roman',serif;
   --ok:#15803d; --ok-bg:#e7f5ec; --off:#b42318; --off-bg:#fdecea;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
@@ -461,7 +469,7 @@ body.is-dragging,body.is-dragging *{cursor:grabbing!important;user-select:none}
 
 <script type="module">
 /* رقم إصدار البوابة — يُرفع مع كل تحديث: Q01، Q02، … */
-const APP_VERSION = "Q05";
+const APP_VERSION = "Q06";
 /* ---------------- Firebase (Firestore + Auth) — project: droub-55931 ---------------- */
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-app.js";
 import {

@@ -21,7 +21,8 @@ service cloud.firestore {
       allow write: if isEventsMember();
     }
     match /appLogin/{doc=**} {
-      allow read: if true;
+      allow get: if true;
+      allow list: if false;
       allow write: if isEventsMember();
     }
 
